@@ -1,0 +1,159 @@
+/* CSS Variables for Light Modern Theme */
+:root {
+  --primary-color: #4A90E2;
+  --secondary-color: #50E3C2;
+  --bg-color: #F8F9FA;
+  --text-color: #333333;
+  --card-bg: #FFFFFF;
+  --border-radius: 12px;
+  --shadow: 0 4px 6px rgba(0,0,0,0.1);
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Navigation Bar */
+.navbar {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 1rem 0;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.navbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 500;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
+
+.navbar a:hover {
+  opacity: 1;
+}
+
+/* Main Container */
+.container {
+  background-color: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  max-width: 600px;
+  width: 90%;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+h2 {
+  color: var(--primary-color);
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.6;
+  color: #555;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+  margin-top: 15px;
+}
+
+.btn:hover {
+  background-color: #357ABD;
+  transform: translateY(-2px);
+}
+
+/* Forms */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+input[type="file"] {
+  border: 2px dashed #CCC;
+  padding: 20px;
+  border-radius: var(--border-radius);
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #CCC;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+/* Alerts / Flash Messages */
+.alert {
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.alert.success {
+  background-color: #D4EDDA;
+  color: #155724;
+  border: 1px solid #C3E6CB;
+}
+
+.alert.error {
+  background-color: #F8D7DA;
+  color: #721C24;
+  border: 1px solid #F5C6CB;
+}
+
+/* Answer Box */
+.answer-box {
+  background-color: #F1F8FF;
+  border-left: 4px solid var(--primary-color);
+  padding: 15px;
+  border-radius: 4px 8px 8px 4px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.answer-box h3 {
+  margin-top: 0;
+  color: var(--primary-color);
+}

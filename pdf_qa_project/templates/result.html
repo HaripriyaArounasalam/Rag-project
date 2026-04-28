@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="navbar">
+        <h1>PDF Question Answer System</h1>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('upload_file') }}">Upload New PDF</a>
+    </div>
+
+    <div class="container">
+        <h2>Ask a Question</h2>
+        <p>Your PDF has been successfully processed into the FAISS vector database! Type a question below related to the
+            uploaded document.</p>
+
+        <!-- Display Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('result') }}" method="post">
+            <input type="text" name="question" placeholder="E.g., What is the main topic of the document?" required
+                value="{{ question if question }}">
+            <button type="submit" class="btn">Get Answer</button>
+        </form>
+
+        <!-- Display the Answer if available -->
+        {% if answer %}
+        <div class="answer-box">
+            <h3>🤖 AI Answer:</h3>
+            <p>{{ answer }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
